@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "@/components/ui/sonner";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { PageTransition } from "@/components/PageTransition";
@@ -42,6 +43,7 @@ export default function App() {
             </Routes>
           </PageTransition>
           <Toaster position="top-right" />
+          <SpeedInsights />
         </StoreProvider>
       </AuthProvider>
       </AccentProvider>
