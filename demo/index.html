@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CSV Import Demo — Trading Journal</title>
+<link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <main class="page">
+    <h1>CSV import demo</h1>
+    <p class="lede">
+      Drop a broker/prop-firm trade-history CSV below. This exercises the real
+      <code>importCsvFile()</code> pipeline: file validation → async read → broker
+      detection → per-broker parsing → results.
+    </p>
+
+    <section>
+      <h2>Supported formats (auto-detected)</h2>
+      <ul id="broker-list" class="broker-list"></ul>
+      <p class="hint">Anything else falls back to best-effort generic parsing with a clear warning.</p>
+    </section>
+
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a CSV file here or click to choose one">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="dz-title">Drop CSV file here</span>
+      <span class="dz-sub">or click to choose a file</span>
+    </div>
+    <input id="file-input" type="file" accept=".csv,.txt,text/csv" hidden />
+
+    <div id="status" class="status"></div>
+    <div id="results" class="results"></div>
+  </main>
+
+  <script type="module" src="bundle.js"></script>
+</body>
+</html>

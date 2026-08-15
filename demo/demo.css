@@ -1,0 +1,144 @@
+:root {
+  --bg: #0b0e14;
+  --surface: #131722;
+  --border: #232838;
+  --text: #e6e9f0;
+  --muted: #8992a8;
+  --primary: #5b8cff;
+  --success: #34c98b;
+  --warning: #e5b95c;
+  --error: #f0605c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+}
+
+h1 { font-size: 1.6rem; margin-bottom: 4px; }
+h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 32px 0 8px; }
+.lede { color: var(--muted); line-height: 1.5; }
+.lede code { background: var(--surface); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border); }
+
+.broker-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+.broker-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.hint { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+
+.dropzone {
+  margin-top: 20px;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.dropzone:hover, .dropzone:focus-visible { border-color: var(--primary); background: rgba(91, 140, 255, 0.06); }
+.dropzone.drag-over { border-color: var(--primary); background: rgba(91, 140, 255, 0.12); }
+.dropzone.is-busy { cursor: progress; opacity: 0.75; pointer-events: none; }
+.dz-title { color: var(--text); font-weight: 600; font-size: 1.05rem; }
+.dz-sub { font-size: 0.85rem; }
+
+.status {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+.status:not(:empty) { display: flex; }
+.status--loading { background: rgba(91, 140, 255, 0.1); color: var(--primary); border: 1px solid rgba(91, 140, 255, 0.3); }
+.status--success { background: rgba(52, 201, 139, 0.1); color: var(--success); border: 1px solid rgba(52, 201, 139, 0.3); }
+.status--warning { background: rgba(229, 185, 92, 0.12); color: var(--warning); border: 1px solid rgba(229, 185, 92, 0.35); }
+.status--error { background: rgba(240, 96, 92, 0.12); color: var(--error); border: 1px solid rgba(240, 96, 92, 0.35); }
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.results { margin-top: 24px; }
+.empty { color: var(--muted); }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.summary > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.summary .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.summary .value { font-size: 1.1rem; font-weight: 600; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+td.pos { color: var(--success); }
+td.neg { color: var(--error); }
+
+.issues {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.issues h3 { margin: 0 0 8px; font-size: 0.85rem; color: var(--warning); }
+.issues ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+
+@media (max-width: 560px) {
+  .summary { grid-template-columns: repeat(2, 1fr); }
+}

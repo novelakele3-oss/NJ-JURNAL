@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Non Journal Pro — Professional Trading Journal</title>
+    <meta
+      name="description"
+      content="Track, review and improve every trade with institutional-grade analytics, risk tracking and structured journaling."
+    />
+    <meta name="author" content="Non Journal Pro" />
+    <meta property="og:title" content="Non Journal Pro — Professional Trading Journal" />
+    <meta
+      property="og:description"
+      content="Institutional-grade trading analytics, prop-firm risk tracking and structured journaling."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/a.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <script type="module" crossorigin src="/assets/index-sSaqV7j8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B1gFI-mS.css">
+  </head>
+  <body>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("njp_theme_v1");
+          var theme = stored === "light" || stored === "dark"
+            ? stored
+            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          var root = document.documentElement;
+          root.classList.toggle("light", theme === "light");
+          root.classList.toggle("dark", theme === "dark");
+          root.style.colorScheme = theme;
+
+          var storedAccent = localStorage.getItem("njp_accent_v1");
+          var validAccents = ["amber", "classic", "forest", "orchid", "graphite"];
+          var accent = validAccents.indexOf(storedAccent) !== -1 ? storedAccent : "graphite";
+          root.setAttribute("data-accent", accent);
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
